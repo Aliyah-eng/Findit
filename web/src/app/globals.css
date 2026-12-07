@@ -1,0 +1,143 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --sand: #F7F4D5;
+  --sand-light: #FBF9E7;
+  --card: #FFFFFF;
+  --border-sand: #D8D29F;
+  --border-soft: #E2DCB3;
+  --teal: #105666;
+  --teal-hover: #0C4350;
+  --palm: #839958;
+  --coral: #D3968C;
+  --coral-hover: #C28176;
+  --forest: #0A3323;
+  --forest-muted: #4A6B5D;
+
+  --background: var(--sand);
+  --foreground: var(--forest);
+}
+
+@theme {
+  --color-sand: #F7F4D5;
+  --color-teal: #105666;
+  --color-palm: #839958;
+  --color-coral: #D3968C;
+  --color-forest: #0A3323;
+}
+
+body {
+  background-color: var(--sand);
+  color: var(--forest);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar styled with palette */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--sand);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-sand);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--teal);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Leaflet Map Customizations */
+.leaflet-container {
+  font-family: inherit;
+  width: 100%;
+  height: 100%;
+  background: #F7F4D5;
+  z-index: 10;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #FFFFFF !important;
+  color: #0A3323 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 10px 25px -5px rgba(16, 86, 102, 0.22) !important;
+  border: 1px solid #D8D29F !important;
+  padding: 4px !important;
+}
+
+.leaflet-popup-tip {
+  background: #FFFFFF !important;
+  border: 1px solid #D8D29F !important;
+}
+
+.leaflet-control-zoom a {
+  background-color: #FFFFFF !important;
+  color: #0A3323 !important;
+  border-color: #D8D29F !important;
+  transition: all 0.2s ease;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: #105666 !important;
+  color: #FFFFFF !important;
+}
+
+/* User GPS Pulsing Pin */
+.user-gps-marker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-gps-pulse {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(211, 150, 140, 0.45);
+  animation: pulse-ring 2s infinite ease-out;
+}
+
+.user-gps-dot {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #105666;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 10px rgba(16, 86, 102, 0.5);
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* Custom Marker Pin Animation */
+.custom-map-pin {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  filter: drop-shadow(0 4px 6px rgba(10, 51, 35, 0.25));
+}
+.custom-map-pin:hover {
+  transform: scale(1.15) translateY(-4px);
+  z-index: 999 !important;
+}
